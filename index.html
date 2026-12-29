@@ -1,0 +1,223 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#fff1df">
+  <title>La Chipotlera • Sabor de guerrilla</title>
+  <meta name="description" content="Descubre las salsas y la sal con chipotle de La Chipotlera, de Navas de Oro, Segovia.">
+  <link rel="icon" href="assets/logo2.png">
+  <link rel="preload" href="assets/bodoni.ttf" as="font" type="font/ttf" crossorigin>
+  <link rel="preload" href="assets/italiana.ttf" as="font" type="font/ttf" crossorigin>
+  <link rel="stylesheet" href="estilo.css?v=5b34c06b692a">
+  <link rel="stylesheet" href="destacados.css?v=e72c5eb59432">
+  <link rel="stylesheet" href="ficha.css?v=b7590bd02ab6">
+  <link rel="stylesheet" href="carrito.css?v=534072ed1d0e">
+  <link rel="stylesheet" href="estampas.css?v=1bb161447c4a">
+  <link rel="stylesheet" href="recorrido.css?v=2067f41cb89d">
+  <script defer src="recorrido.js?v=79a71aa1500a"></script>
+  <script defer src="productos.js?v=9defc75e8267"></script>
+  <script defer src="envases.js?v=abfb71cb3b95"></script>
+  <script defer src="fichas.js?v=dcefc052026d"></script>
+  <script defer src="catalogo.js?v=aaea92da3d2c"></script>
+  <script defer src="carrito.js?v=dd55307e1d98"></script>
+  <script defer src="estampas.js?v=fd43f1ff3646"></script>
+  <script defer src="detalle.js?v=36ec37aa5102"></script>
+  <script defer src="destacados.js?v=e23f842b4c2d"></script>
+  <script defer src="carrusel.js?v=ac7e09189f38"></script>
+  <meta name="robots" content="noindex,nofollow">
+</head>
+<body>
+  <div id="carga" hidden role="progressbar" aria-label="Cargando La Chipotlera" aria-valuenow="0">
+    <div class="lluvia" aria-hidden="true"></div>
+    <span aria-hidden="true">0%</span>
+  </div>
+  <svg aria-hidden="true" width="0" height="0" style="position:absolute;width:0;height:0">
+    <defs>
+      <filter id="tinta" color-interpolation-filters="sRGB" x="0" y="0" width="100%" height="100%">
+        <feColorMatrix type="matrix" values="0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 -2 0 0 1.32"/>
+      </filter>
+      <mask id="nombre"><image href="assets/logo4.png" width="310" height="35" y="78" filter="url(#tinta)"/></mask>
+      <g id="chipotlera-identidad"><g fill="currentColor" id="rayo">
+        <path d="M168 20c-10-4-16-3-21 5l-16 24 11-2-15 26 42-38-11 2 9-11c3 2 6 1 7-1l-2-3c2-9 10-11 12-10 4 0 5-6 1-7-8-1-15 6-17 15Z"/>
+        <g stroke="currentColor" fill="none" stroke-width="3.5" stroke-linecap="round">
+          <path d="M124 38 114 33M133 26 125 15M145 15 142 6M167 57l5 8M178 49l10 6M181 37l14 1"/>
+        </g>
+      </g>
+      <rect x="4" y="81" width="302" height="29" fill="var(--tinta)" mask="url(#nombre)"/></g>
+    </defs>
+    <symbol id="icono-cesta" viewBox="0 0 24 24">
+      <path d="M4.6 7.5h14.8l1.2 13h-17zM8.5 10V6a3.5 3.5 0 1 1 7 0v4"/>
+    </symbol>
+  </svg>
+  <header>
+    <div class="idiomas" aria-label="Idioma">
+      <button lang="es" aria-label="Español" aria-pressed="true" data-lang="es">ES</button>
+      <button lang="en" aria-label="English" aria-pressed="false" data-lang="en">EN</button>
+    </div>
+    <h1>
+      <a class="marca" href="#inicio" data-ruta aria-label="La Chipotlera">
+        <svg viewBox="0 0 310 120" aria-hidden="true">
+          <use href="#chipotlera-identidad"/>
+        </svg>
+      </a>
+    </h1>
+    <button id="menu" aria-haspopup="dialog" aria-controls="panel" aria-expanded="false">
+      <span data-i="menu">Menú</span><i></i>
+    </button>
+  </header>
+  <button type="button" id="cesta" aria-haspopup="dialog" aria-controls="carrito" hidden>
+    <svg aria-hidden="true"><use href="#icono-cesta"/></svg><span></span>
+  </button>
+  <main id="inicio">
+    <div id="estampas" aria-hidden="true"></div>
+    <div class="fondo" aria-hidden="true">
+      <div class="logo-fondo"><svg viewBox="0 0 310 120" focusable="false"><use href="#chipotlera-identidad"/></svg></div>
+      <div class="centro">
+        <svg viewBox="110 0 90 76"><use href="#rayo"/></svg>
+        <span data-i="destacados">Destacados</span>
+        <i></i>
+      </div>
+    </div>
+    <div id="pista" role="region" aria-label="Productos de La Chipotlera" aria-roledescription="carrusel">
+      <div id="nombres" aria-hidden="true"></div>
+    </div>
+    <div id="puntero" aria-hidden="true"><span></span> ↗</div>
+    <a id="movil"><span></span> ↗</a>
+    <div class="controles">
+      <button class="paso" id="anterior" aria-label="Anterior"><svg viewBox="0 0 34 14"><path d="m8 1-6 6 6 6M2 7h30"/></svg></button>
+      <button id="pausa"><i aria-hidden="true"></i></button>
+      <button id="explorar"><span data-i="destacados">Destacados</span><svg viewBox="0 0 16 22" aria-hidden="true"><path d="M8 1v19M1 13l7 7 7-7"/></svg></button>
+      <button class="paso" id="siguiente" aria-label="Siguiente"><svg viewBox="0 0 34 14"><path d="m26 1 6 6-6 6M2 7h30"/></svg></button>
+    </div>
+    <button id="subir" type="button" aria-label="Volver arriba">
+      <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 29V4M5 15 16 4l11 11"/></svg>
+    </button>
+    <p class="sr" id="estado" aria-live="polite"></p>
+    <article id="ficha" hidden aria-labelledby="nombre-producto" tabindex="-1">
+      <div class="rango">
+        <div class="contenido">
+          <div class="presentacion">
+            <h2 id="nombre-producto"></h2>
+            <div class="familia"></div>
+            <div class="procedencia"></div>
+            <button type="button" class="bajar">
+              <svg aria-hidden="true" viewBox="0 0 32 32"><path d="M16 3v25M5 17l11 11 11-11"/></svg>
+            </button>
+          </div>
+          <section class="relato" inert>
+            <div class="acciones">
+              <div class="resumen-producto">
+                <span class="formato"></span>
+                <span class="picor"></span>
+              </div>
+              <div id="unidades"></div>
+              <button type="button" class="anadir">
+                <svg aria-hidden="true"><use href="#icono-cesta"/></svg>
+                <svg class="confirmado" aria-hidden="true" viewBox="0 0 24 24"><path d="m4 12 5 5 11-11"/></svg>
+                <span></span>
+              </button>
+              <button type="button" class="ampliar" aria-expanded="false" aria-controls="informacion">
+                <span></span><i aria-hidden="true"></i>
+              </button>
+            </div>
+            <div id="informacion" role="region" aria-hidden="true" inert>
+              <div class="pliegue">
+                <dl class="datos">
+                  <div><dt></dt><dd class="entradilla"></dd></div>
+                  <div><dt></dt><dd class="ingredientes"></dd></div>
+                  <div><dt></dt><dd class="consejo"></dd></div>
+                </dl>
+                <a class="comprar" target="_blank" rel="noopener noreferrer"></a>
+              </div>
+            </div>
+          </section>
+          <section class="galeria revelar">
+            <div class="fotos" tabindex="0"></div>
+            <div class="mandos">
+              <button type="button" class="foto-atras">←</button>
+              <span class="numero"></span>
+              <button type="button" class="foto-adelante">→</button>
+            </div>
+          </section>
+          <section class="sabores">
+            <h2 class="revelar"></h2>
+            <nav class="otras"></nav>
+          </section>
+          <footer>
+            <button type="button" class="al-inicio"></button>
+            <span>La Chipotlera</span>
+            <a href="https://lachipotlera.es/tienda/" class="tienda" target="_blank" rel="noopener noreferrer"></a>
+          </footer>
+        </div>
+      </div>
+    </article>
+  </main>
+  <article id="campo" hidden aria-labelledby="tit-experiencia"></article>
+  <article id="visita" hidden aria-labelledby="tit-contacto">
+    <div class="contacto-interior">
+      <h2 id="tit-contacto" data-i="contacto">Contacto</h2>
+      <div class="directorio">
+        <div class="datos-contacto">
+          <div><small data-i="telefono">Llámanos</small><a href="tel:+34619853302">+34 619 85 33 02</a></div>
+          <div><small data-i="correo">Escríbenos</small><a href="mailto:info@lachipotlera.es">info@lachipotlera.es</a></div>
+          <div><small>Instagram</small><a href="https://www.instagram.com/la_chipotlera/" target="_blank" rel="noopener">@la_chipotlera ↗</a></div>
+          <div><small data-i="lugar">La huerta</small><span>La Retamilla</span>
+            <p>Polígono 1, parcela 125<br>40470 Navas de Oro, Segovia</p>
+          </div>
+        </div>
+        <div class="mapa">
+          <iframe title="La Retamilla · Google Maps" loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe>
+          <div class="pie-mapa"><span data-i="visitar"></span>
+            <a class="enlace-redondo" target="_blank" rel="noopener" href="https://www.google.com/maps/dir/?api=1&amp;destination=Huerta+de+la+Retamilla%2C+Navas+de+Oro%2C+Segovia"><span data-i="mapa"></span> ↗</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </article>
+  <footer id="pie-pagina" hidden>
+    <a href="#inicio" class="firma" data-ruta aria-label="La Chipotlera"><svg aria-hidden="true" viewBox="0 0 310 120"><use href="#chipotlera-identidad"/></svg></a>
+    <nav><a data-ruta href="#inicio" data-i="inicio"></a><a data-ruta href="#productos" data-i="productos"></a><a data-ruta href="#historia" data-i="historia"></a><a data-ruta href="#contacto" data-i="contacto"></a></nav>
+    <a href="mailto:info@lachipotlera.es">info@lachipotlera.es ↗</a>
+  </footer>
+  <button id="volver" type="button" hidden>
+      <svg viewBox="0 0 34 18" aria-hidden="true"><path d="M9 1 1 9l8 8M1 9h32"/></svg><span></span>
+    </button>
+  <dialog id="panel" aria-labelledby="titmenu">
+    <div class="lluvia lluvia-menu" aria-hidden="true"></div>
+    <span id="titmenu" class="sr" data-i="menu">Menú</span>
+    <div class="cabecera-panel">
+      <div class="idiomas" aria-label="Idioma">
+        <button lang="es" aria-label="Español" aria-pressed="true" data-lang="es">ES</button>
+        <button lang="en" aria-label="English" aria-pressed="false" data-lang="en">EN</button>
+      </div>
+      <a class="firma" href="#inicio" data-ruta aria-label="La Chipotlera"><svg aria-hidden="true" viewBox="0 0 310 120"><use href="#chipotlera-identidad"/></svg></a>
+      <button class="cerrar" type="button" autofocus><span data-i="cerrar">Cerrar</span><i></i></button>
+    </div>
+    <nav class="rutas">
+      <a href="#inicio" data-ruta><span data-i="inicio">Inicio</span></a>
+      <a href="#productos" data-ruta><span data-i="productos">Productos</span></a>
+      <a href="#historia" data-ruta><span data-i="historia">Historia</span></a>
+      <a href="#contacto" data-ruta><span data-i="contacto">Contacto</span></a>
+    </nav>
+    <div class="redes">
+      <a href="https://lachipotlera.es/recetario/" target="_blank" rel="noopener"><span data-i="recetas">Recetario</span> ↗</a>
+      <a href="https://www.instagram.com/la_chipotlera/" target="_blank" rel="noopener">Instagram ↗</a>
+    </div>
+  </dialog>
+  <dialog id="carrito" aria-labelledby="nombre-carrito">
+    <div class="fila">
+      <h2 id="nombre-carrito"></h2>
+      <button class="cerrar" type="button" autofocus><i></i></button>
+    </div>
+    <ul></ul>
+    <p class="vacio"></p>
+    <div class="pie-cesta">
+      <span class="resumen" aria-live="polite"></span>
+      <button type="button" class="seguir"></button>
+    </div>
+  </dialog>
+  <span id="aviso-cesta" class="sr" role="status"></span>
+  <noscript><a href="https://lachipotlera.es/tienda/">Ver los productos de La Chipotlera</a></noscript>
+</body>
+</html>

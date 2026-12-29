@@ -1,0 +1,105 @@
+@font-face{font-family:Barrio;src:url(assets/alfaslabone.ttf) format("truetype");font-display:swap}
+@font-face{font-family:Crujiente;src:url(assets/lilitaone.ttf) format("truetype");font-display:swap}
+@font-face{font-family:Bloque;src:url(assets/archivoblack.ttf) format("truetype");font-display:swap}
+@font-face{font-family:Brava;src:url(assets/anton.ttf) format("truetype");font-display:swap}
+@font-face{font-family:Orbita;src:url(assets/russoone.ttf) format("truetype");font-display:swap}
+body{color:var(--tinta)}
+[data-sabor="sala"]{
+  --papel:#106aa6;--tinta:#fff0d4;--vivo:#fff2cb;--letras:#15356b;--tipo:Bloque;
+  --accion:#fff1ce;--en-accion:#112f62;--sombra:#143778;--filete:#f7351d;--tinte:#288cc3;
+}
+[data-sabor="fuegos-del-barrio"]{
+  --papel:#007679;--tinta:#fff0d2;--vivo:#fff4d2;--letras:#9d3213;--tipo:Barrio;
+  --accion:#fff1cc;--en-accion:#073e40;--sombra:#004245;--filete:#f35c25;--tinte:#039398;
+}
+[data-sabor="chicharrona"]{
+  --papel:#ffc9b8;--tinta:#492238;--vivo:#ec4327;--letras:#ffcbb3;--tipo:Crujiente;
+  --accion:#522339;--en-accion:#ffddce;--sombra:#af2f25;--filete:#ff8561;--tinte:#ffdcca;
+}
+[data-sabor="chilichurri"]{
+  --papel:#fff2d6;--tinta:#472147;--vivo:#52204e;--letras:#ffcc36;--tipo:Bloque;
+  --accion:#50224c;--en-accion:#fff3d4;--sombra:#ffc72c;--filete:#f39d39;--tinte:#fff8e4;
+}
+[data-sabor="brava"]{
+  --papel:#ffca1c;--tinta:#701622;--vivo:#8d1724;--letras:#ffe078;--tipo:Brava;
+  --accion:#801124;--en-accion:#fff8cf;--sombra:#f67220;--filete:#ff982a;--tinte:#ffd939;
+}
+[data-sabor="marciana"]{
+  --papel:#291942;--tinta:#f2e696;--vivo:#c8df53;--letras:#40234b;--tipo:Orbita;
+  --accion:#cbe251;--en-accion:#2f1946;--sombra:#10132e;--filete:#628336;--tinte:#422662;
+}
+[data-sabor=negra]{--papel:#142e23;--tinta:#fff0d3;--vivo:#d9bdff;--tipo:Brava;--sombra:#0c1a13;--filete:#885493;--tinte:#37604b}
+[data-sabor=llorona]{--papel:#a61c35;--tinta:#fff0c1;--vivo:#ffdf75;--tipo:Orbita;--sombra:#63172e;--filete:#7c1c36;--tinte:#d72836}
+[data-sabor=genial]{--papel:#087c58;--tinta:#fff5be;--vivo:#fff5be;--tipo:Brava;--sombra:#3a2543;--filete:#fc6230;--tinte:#21a16f}
+[data-sabor=fogosa]{--papel:#154535;--tinta:#fff5be;--vivo:#ffdf84;--tipo:Brava;--sombra:#4a231e;--filete:#fc582e;--tinte:#236549}
+[data-sabor=tecnica]{--papel:#1f398e;--tinta:#ffe1ce;--vivo:#ffdfce;--tipo:Orbita;--sombra:#111650;--filete:#fb4423;--tinte:#3245b9}
+[data-sabor=ruda]{--papel:#005038;--tinta:#fff3cb;--vivo:#fff4c4;--tipo:Bloque;--sombra:#103328;--filete:#fd4825;--tinte:#196a4c}
+[data-sabor=macha]{--papel:#bccf55;--tinta:#392738;--vivo:#982021;--tipo:Brava;--sombra:#ffd25c;--filete:#fddd6a;--tinte:#dfe36b}
+[data-sabor=chocolate]{--papel:#452218;--tinta:#ffefb6;--vivo:#fcdf8b;--tipo:Barrio;--sombra:#250b04;--filete:#a46031;--tinte:#6b3924}
+[data-sabor=chilicious]{--papel:#ffad19;--tinta:#202453;--vivo:#b1101f;--tipo:Brava;--sombra:#fff1b7;--filete:#ffc340;--tinte:#ffbf39}
+body:where([data-sabor]){--accion:var(--tinta);--en-accion:var(--papel);--letras:var(--papel)}
+body[data-sabor=marciana]{--accion:#cbe251;--letras:#3a2053}
+body[data-sabor=brava]{--letras:#ffda46}
+body[data-sabor=chilichurri]{--letras:#ffcc36}
+#estampas::before{content:"";position:absolute;inset:0;z-index:1;background:#f7f2e7;opacity:var(--neutro,0)}
+#estampas,.estampa,#estampas::after{position:absolute;inset:0;pointer-events:none;overflow:hidden}
+#estampas{background:var(--papel);opacity:0;transition:opacity .32s ease,background-color .26s ease}
+[data-sabor] #estampas{opacity:1}
+.estampa{opacity:0;transition:opacity .33s ease,transform .52s cubic-bezier(.15,.73,.22,1);transform:scale(1.055)}
+.estampa.activa{opacity:1;transform:none;background:radial-gradient(ellipse at 50% 43%,var(--tinte),transparent 74%)}
+.estampa svg{height:100%;opacity:var(--intensidad,1);transition:opacity .2s}
+#estampas::after{content:"";opacity:.12;mix-blend-mode:soft-light;background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 165 165' width='165' height='165' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='t'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.7' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Cpath fill='%23fff' filter='url(%23t)' d='M0 0h165v165H0z'/%3E%3C/svg%3E")}
+[data-sabor] #nombre-producto,[data-sabor] .sabores h2,[data-sabor] footer span{
+  font-family:var(--tipo),Arial,sans-serif!important;font-weight:400!important;font-synthesis:none;
+  -webkit-text-stroke:0;letter-spacing:-.036em}
+[data-sabor] #nombre-producto .linea{
+  line-height:.97;padding:.175em .066em .145em .03em;margin:-.146em 0;overflow:clip;
+  text-shadow:0 .02em var(--filete),0 .046em var(--sombra)}
+[data-sabor=sala] #nombre-producto .linea:first-child{letter-spacing:-.014em}
+[data-sabor=sala] #nombre-producto .linea:last-child{font-family:Brava,Arial,sans-serif;letter-spacing:.015em}
+[data-sabor=brava] #nombre-producto .linea{letter-spacing:.01em}
+[data-sabor=fuegos-del-barrio] #nombre-producto .linea{letter-spacing:.004em}
+[data-sabor=marciana] #nombre-producto .linea{letter-spacing:.005em}
+[data-sabor=marciana] #nombre-producto .linea:last-child{color:#f4d565}
+[data-sabor=chicharrona] #nombre-producto .linea{text-shadow:0 .02em var(--filete)}
+[data-sabor=chicharrona] #nombre-producto .linea:first-child{font-family:Bloque,Arial,sans-serif;letter-spacing:-.05em;-webkit-text-stroke:.009em}
+[data-sabor] .bajar{background:var(--papel)}
+[data-sabor] .bajar:hover{background:var(--tinta)}
+#estampas.previa .estampa svg{opacity:.68}
+[data-sabor] .procedencia,[data-sabor] .familia,[data-sabor] .rotulo{paint-order:stroke fill;text-shadow:0 0 .22em var(--papel)}
+[data-sabor] .familia,[data-sabor] .procedencia{font:400 clamp(18px,min(2vw,3.8dvh),50px)/1.08 var(--tipo),Arial,sans-serif;letter-spacing:0}
+[data-sabor] :is(#puntero,#movil){color:var(--en-accion);background:var(--accion)}
+#puntero span,#movil span{font:400 1.18em/1.1 var(--tipo),Arial,sans-serif;letter-spacing:.01em}
+[data-sabor] .idiomas button[aria-pressed=true],[data-sabor] #menu i,[data-sabor] .cerrar i{background:var(--accion);border-color:var(--accion);color:var(--en-accion)}
+[data-sabor] #volver:hover,[data-sabor] .ampliar:hover,[data-sabor] .anadir:hover,[data-sabor] #carrito .seguir:hover,[data-sabor] .anadir.hecho{background:var(--en-accion);color:var(--accion);border-color:var(--en-accion)}
+[data-sabor] #ficha footer span{color:var(--papel)}
+[data-sabor] .rotulo.elige span,[data-sabor] .centro span,.otras a:is(:hover,:focus-visible) span{font:400 .85em/1.26 var(--tipo),Arial,sans-serif;text-transform:uppercase;letter-spacing:-.023em}
+[data-sabor=chicharrona] .rotulo.elige span{font-family:Bloque,Arial,sans-serif}
+[data-sabor] .rotulo.elige span{font-size:.77em}
+[data-sabor] .rotulo.elige.largo span{font-size:.68em}
+[data-sabor] .centro span{font-size:.72em}
+.otras a:is(:hover,:focus-visible) span{font-size:min(1.35vw,32px)}
+#lista button{padding-block:0;font-size:clamp(23px,2.4vw,36px)}
+#lista button:is(:hover,:focus-visible){font-size:clamp(14px,4.35vw,27px)}
+/* La estética del sabor queda dentro de su tarjeta al final de la ficha. */
+body.en-sabores :is(header,#volver,#cesta,.mandos,#carrito){--papel:#f7f2e7;--tinta:#392643;--vivo:#ce3219;--accion:var(--tinta);--en-accion:var(--papel);color:var(--tinta)}
+body.en-sabores #cesta{color:#f7f2e7}
+body.en-sabores #volver:hover{background:#392643;color:#f7f2e7}
+#ficha .sabores h2{color:#392643;font-family:Bloque,Arial,sans-serif!important}
+#ficha footer{--papel:#f7f2e7;--tinta:#392643}
+.otras a[data-sabor]{color:#392643;background:color-mix(in srgb,var(--papel) 11%,#ede8dd);transition:color .25s,background-color .35s}
+.otras a[data-sabor]::before{content:"";position:absolute;inset:0;background:var(--motivo) center/100% 100% no-repeat,radial-gradient(ellipse at 50% 43%,var(--tinte),transparent 74%);opacity:0;transform:scale(1.09);transition:transform .48s,opacity .28s}
+.otras a[data-sabor]:is(:hover,:focus-visible,:active){background-color:var(--papel);color:var(--tinta)}
+.otras a[data-sabor]:is(:hover,:focus-visible,:active)::before{opacity:1;transform:none}
+.otras a[data-sabor] span{width:93%;text-align:center;line-height:1.04;text-wrap:balance}
+.otras a[data-sabor]:is(:hover,:focus-visible) span{text-shadow:0 0 5px var(--papel)}
+[data-sabor] .datos dt{font-family:var(--tipo),Arial,sans-serif;font-weight:400;font-size:clamp(14px,1.05vw,19px)}
+@media(max-aspect-ratio:1/1){
+  [data-sabor] .familia{font-size:min(6vw,4dvh)}
+  .otras a:is(:hover,:focus-visible) span{font-size:3.3vw}
+  .estampa svg{opacity:calc(.83 * var(--intensidad,1))}
+  .dentro .estampa svg{mask-image:linear-gradient(to bottom,rgb(0 0 0 / var(--cielo,1)) 22%,black 33%)}
+  .dentro .acciones .cantidad,.dentro .acciones .ampliar{background-color:color-mix(in srgb,var(--papel) 84%,transparent)}
+  .dentro .acciones .ampliar:hover{background:var(--tinta);color:var(--papel)}
+}
+@media(max-height:500px) and (min-aspect-ratio:1/1){[data-sabor] .familia,[data-sabor] .procedencia{font-size:3.6dvh}}

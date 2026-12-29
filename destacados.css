@@ -1,0 +1,50 @@
+/* Portada y catálogo comparten encuadre, paleta y envases. */
+#inicio{--portada:1}
+#movil,.controles{opacity:var(--portada)}
+#movil[inert],.controles[inert],#subir[inert],.dentro #subir{pointer-events:none}
+#pista.desplegada{cursor:default}
+#nombres{position:absolute;inset:0;pointer-events:none;z-index:16}
+.rotulo{position:absolute;top:0;left:0;display:grid;place-items:center;gap:.22em;text-align:center;opacity:0;
+  white-space:nowrap;cursor:pointer;font:510 clamp(16px,min(2.18vw,3.8dvh),46px)/1.08 Bodoni,Georgia,serif;
+  font-variation-settings:"opsz" 12;letter-spacing:-.035em;will-change:transform,opacity}
+.desplegada .rotulo.visible{pointer-events:auto}
+.rotulo span{position:relative;display:block}
+.rotulo span::after{content:"";position:absolute;height:1px;left:0;bottom:-.06em;width:100%;background:currentColor;transform:scaleX(0);transition:transform .34s;transform-origin:left}
+.rotulo.elige span::after{transform:scaleX(1)}
+.rotulo small{font:500 clamp(9px,min(.9vw,1.58dvh),16px)/1.3 Arial,Helvetica,sans-serif;letter-spacing:.085em;text-transform:uppercase;opacity:.82}
+.centro{position:absolute;left:50%;display:grid;justify-items:center;gap:.44em;
+  color:var(--papel);text-align:center;opacity:0;line-height:1;
+  font-family:Bodoni,Georgia,serif;font-weight:470;font-variation-settings:"opsz" 14;letter-spacing:-.052em}
+.centro svg{width:1.26em}
+.centro i{display:block;width:.21em;height:.21em;transform:rotate(45deg);background:var(--letras);margin-top:.21em}
+#explorar{display:flex;align-items:center;gap:.66em;font:550 clamp(11px,.94vw,17px)/1.22 Bodoni,Georgia,serif;letter-spacing:.085em;padding-inline:.15em}
+#explorar svg{width:1.02em;stroke:currentColor;stroke-width:1.6;fill:none;transition:transform .3s ease}
+#explorar:hover svg{transform:translateY(3px)}
+#pausa{min-width:28px}
+#pausa i{height:.91em;width:.78em}
+#subir{position:absolute;z-index:3;bottom:max(2.6dvh,env(safe-area-inset-bottom));left:50%;transform:translateX(-50%);
+  display:grid;place-items:center;border-radius:100%;border:1px solid currentColor;width:clamp(36px,5.6dvh,57px);aspect-ratio:1;
+  opacity:var(--arriba,0);transition:background .25s,color .25s}
+#subir:hover{background:var(--tinta);color:var(--papel);border-color:var(--tinta)}
+#subir svg{width:48%;stroke:currentColor;stroke-width:1.75;fill:none}
+#subir{left:auto;right:var(--borde);transform:none;background:var(--papel);z-index:5}
+#nombres .rotulo{width:calc(var(--columna) * .93);height:calc(var(--fila) * .26);display:flex;flex-direction:column;justify-content:flex-start;align-items:center;
+  font-size:clamp(20px,min(2.15vw,3.55dvh),42px);line-height:1.04;gap:.22em}
+#nombres .rotulo::before{content:"";position:absolute;bottom:1%;width:100%;height:1px;background:currentColor;opacity:.18}
+#nombres .rotulo small{font-size:clamp(9px,min(.85vw,1.35dvh),15px);letter-spacing:.065em}
+.centro{gap:.18em}
+.centro i{display:none}
+.centro svg{width:1.6em}
+.producto img{width:100%;height:100%;display:block;object-fit:contain;pointer-events:none}
+@media (max-aspect-ratio:1/1){
+  #nombres .rotulo{font-size:clamp(16px,min(4.35vw,2.9dvh),28px)}
+  #nombres .rotulo small{font-size:clamp(8px,min(2.2vw,1.28dvh),13px);letter-spacing:.014em;white-space:normal}
+  #explorar{font-size:clamp(11px,2.3vw,16px)}
+  .centro{letter-spacing:-.06em}
+  #subir{bottom:1.3dvh;right:2vw;width:34px}
+}
+@media (max-height:490px) and (min-aspect-ratio:1/1) {
+  #nombres .rotulo{font-size:clamp(14px,2.6vw,19px)}
+  #nombres .rotulo small{font-size:9px}
+  #subir{width:30px}
+}
